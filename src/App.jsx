@@ -10,7 +10,6 @@ const url =
 
 function App() {
   const [antennes, setAntennes] = useState(donneesInitiales);
-
   useEffect(() => {
     const charger = async () => {
       try {
@@ -25,7 +24,6 @@ function App() {
         console.error("Impossible de charger les antennes relais :", erreur);
       }
     };
-
     charger();
   }, []);
 
@@ -33,16 +31,31 @@ function App() {
     <>
       <Entete />
       <main>
-        {antennes.map((antenne) => (
+        {antennes.map((antenne, index) => (
           <Carte
-            key={antenne.id}
-            arrondissement={antenne.arrondissements}
-            opérateur={antenne.operateur}
-            type={antenne.type}
+            key={antenne.id ?? index}
+            antenne={antenne}
+            arrondissement={antenne.arrondissement}
             adresse={antenne.adresse}
+            operateur={antenne.operateur}
+            type={antenne.type}
           />
         ))}
       </main>
+   
+      <footer>
+        <p className="mut">
+         Source :{" "}
+         <a
+            href="https://opendata.paris.fr/explore/assets/antennes-relais/view/"
+            target="_blank"
+            rel="noopener noreferrer"
+         >
+            Ville de Paris, Open Data (sites macro-cellulaires)
+         </a>
+             Licence à vérifier sur la page du jeu de données.
+        </p>
+      </footer>
     </>
   );
 }

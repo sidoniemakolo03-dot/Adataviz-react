@@ -1,184 +1,276 @@
-.counter {
-  font-size: 16px;
-  padding: 5px 10px;
-  border-radius: 5px;
-  color: var(--accent);
-  background: var(--accent-bg);
-  border: 2px solid transparent;
-  transition: border-color 0.3s;
-  margin-bottom: 24px;
+/* Couleurs et réglages réunis au même endroit */
+:root {
+  --bg: #f4f1ea;
+  --fg: #1f2a2e;
+  --mut: #4a565a;
+  --card: #ffffff;
+  --line: #d8d3c6;
+  --accent: #2d6a8f;
+  --radius: 10px;
+}
 
-  &:hover {
-    border-color: var(--accent-border);
-  }
-  &:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
+/* Thème sombre automatique selon le réglage de l'appareil */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #171b1d;
+    --fg: #ece8df;
+    --mut: #a9b2b5;
+    --card: #232a2d;
+    --line: #3a4448;
+    --accent: #6fb1d6;
   }
 }
 
-.hero {
-  position: relative;
+* {
+  box-sizing: border-box;
+  font: italic 1.2re;
 
-  .base,
-  .framework,
-  .vite {
-    inset-inline: 0;
-    margin: 0 auto;
-  }
+}
+body {
+  margin: 0;
+  color: var(--fg);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+   background-image: Url("./photoAntenneRelais.png");
+   background-repeat: no-repeat;
+   background-size: cover;      
+   background-position: center; 
+   background-color: #4da3ff;
+  
 
-  .base {
-    width: 170px;
-    position: relative;
-    z-index: 0;
-  }
-
-  .framework,
-  .vite {
-    position: absolute;
-  }
-
-  .framework {
-    z-index: 1;
-    top: 34px;
-    height: 28px;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
-      scale(1.4);
-  }
-
-  .vite {
-    z-index: 0;
-    top: 107px;
-    height: 26px;
-    width: auto;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
-      scale(0.8);
-  }
 }
 
-#center {
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  line-height: 1.2;
+}
+
+/* Texte secondaire */
+.mut {
+  color: white;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* Petit badge « données fictives » */
+.badge {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 2px 10px;
+  border: 1px solid var(--fg);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  color: var(--fg);
+}
+
+/* Cartes blanches */
+.card {
+  margin-top: 16px;
+  padding: 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  display: grid, contents;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.5rem;
+  max-width: 480px;
+  border-color: #1e6fd9;
+  background-color: blanchedalmond;
+  display:block
+
+
+  
+
+}
+.carte-case {
   display: flex;
   flex-direction: column;
-  gap: 25px;
-  place-content: center;
-  place-items: center;
-  flex-grow: 1;
+  align-items: stretch;
+  padding: 0.75rem 0.25rem;
+  background: #1e6fd9;
+  color: #fff;
+  border-radius: 8px;
+  
+}
 
-  @media (max-width: 1024px) {
-    padding: 32px 20px 24px;
-    gap: 18px;
+.carte-numero {
+  font-size: 0.8rem;
+}
+
+
+/* Lignes de boutons qui passent à la ligne si besoin */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.row + .row {
+  margin-top: 12px;
+}
+
+/* Boutons : zone de clic confortable (44 px) */
+button {
+  min-height: 44px;
+  padding: 0 16px;
+  font: inherit;
+  color: var(--fg);
+  background: var(--card);
+  border: 2px solid var(--fg);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+button:hover {
+  border-color: var(--accent);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Bouton actif (filtre sélectionné) */
+button[aria-pressed="true"] {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+/* Grille : une colonne sur téléphone, deux à partir de 760 px */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.grid > .card {
+  margin-top: 0;
+}
+
+@media (min-width: 760px) {
+  .grid {
+    grid-template-columns: 3fr 2fr;
   }
 }
 
-#next-steps {
+/* Zone d'affichage des résultats */
+#resultat {
+  min-height: 120px;
+  overflow-wrap: anywhere;
+}
+
+/* Pied de page */
+main > .mut:last-child {
+  margin-top: 24px;
+}
+
+/* ---------- Graphique en barres (« Par opérateur ») ---------- */
+.card h2 {
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+}
+
+/* Une ligne = nom | barre | valeur */
+.bar {
+  display: grid;
+  grid-template-columns: 8rem 1fr 2.5rem;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+  font-size: 0.9rem;
+  max-width: 100px ;
+}
+
+/* La barre : sa largeur vient de la variable --pct posée sur la ligne */
+.bar i {
+  display: block;
+  height: 14px;
+  width: var(--pct, 0%);
+  min-width: 2px;
+  background: var(--accent);
+  border-radius: 4px;
+  transition: width 0.3s;
+}
+  
+.bar b {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 480px) {
+  .bar {
+    grid-template-columns: 6rem 1fr 2rem;
+  }
+}
+
+
+ .entete {
   display: flex;
-  border-top: 1px solid var(--border);
-  text-align: left;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 2rem;
+  background: #1e2a38;
+  color: #fff;
+}
 
-  & > div {
-    flex: 1 1 0;
-    padding: 32px;
-    @media (max-width: 1024px) {
-      padding: 24px 20px;
-    }
-  }
+/* Le bouton qui contient l'image : on enlève son style par défaut */
+.entete-image-button {
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  border-radius: 50%;
+  line-height: 0;
+}
 
-  .icon {
-    margin-bottom: 16px;
-    width: 22px;
-    height: 22px;
-  }
+.entete-image-button:hover {
+  opacity: 0.85;
+}
 
-  @media (max-width: 1024px) {
+/* Contour visible au clavier (accessibilité) */
+.entete-image-button:focus-visible {
+  outline: 3px solid #4da3ff;
+  outline-offset: 3px;
+}
+
+.entete-image {
+  height: 64px;
+  width: 64px;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+.entete-texte {
+  flex: 1;
+}
+
+.entete-texte h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.entete-texte p {
+  margin: 0.25rem 0 0;
+  color: #cfd8e3;
+}
+
+/* Petits écrans : tout s'empile et se centre */
+@media (max-width: 600px) {
+  .entete {
     flex-direction: column;
     text-align: center;
   }
 }
 
-#docs {
-  border-right: 1px solid var(--border);
 
-  @media (max-width: 1024px) {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-  }
-}
 
-#next-steps ul {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  gap: 8px;
-  margin: 32px 0 0;
-
-  .logo {
-    height: 18px;
-  }
-
-  a {
-    color: var(--text-h);
-    font-size: 16px;
-    border-radius: 6px;
-    background: var(--social-bg);
-    display: flex;
-    padding: 6px 12px;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    transition: box-shadow 0.3s;
-
-    &:hover {
-      box-shadow: var(--shadow);
-    }
-    .button-icon {
-      height: 18px;
-      width: 18px;
-    }
-  }
-
-  @media (max-width: 1024px) {
-    margin-top: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
-
-    li {
-      flex: 1 1 calc(50% - 8px);
-    }
-
-    a {
-      width: 100%;
-      justify-content: center;
-      box-sizing: border-box;
-    }
-  }
-}
-
-#spacer {
-  height: 88px;
-  border-top: 1px solid var(--border);
-  @media (max-width: 1024px) {
-    height: 48px;
-  }
-}
-
-.ticks {
-  position: relative;
-  width: 100%;
-
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    top: -4.5px;
-    border: 5px solid transparent;
-  }
-
-  &::before {
-    left: 0;
-    border-left-color: var(--border);
-  }
-  &::after {
-    right: 0;
-    border-right-color: var(--border);
-  }
-}
